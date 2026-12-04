@@ -11,13 +11,13 @@ Before contributing, please take a moment to read through the following guidelin
 *   **Report Bugs:** If you find a bug, please [open an issue](https://github.com/OpenMind/OM1/issues) on GitHub. Be sure to include:
     *   A clear and concise description of the bug.
     *   Steps to reproduce the bug.
-    *   Your operating system and Python version.
+    *   Your operating system and Go version.
     *   Relevant error messages or stack traces.
     *   Screenshots (if applicable).
 
 *   **Suggest Features:**  Have an idea for a new feature or improvement?  [Open an issue](https://github.com/OpenMind/OM1/issues) on GitHub and describe your suggestion. Explain the motivation behind the feature and how it would benefit OM1 users.  We encourage discussion on feature requests before implementation.
 
-*   **Improve Documentation:**  Good documentation is crucial.  If you find anything unclear, incomplete, or outdated in the documentation, please submit a pull request with your changes. This includes the README, docstrings, and any other documentation files. Visit [OM1 docs](https://docs.openmind.org/), and [source code](https://github.com/OpenMind/OM1/tree/main/docs).
+*   **Improve Documentation:**  Good documentation is crucial.  If you find anything unclear, incomplete, or outdated in the documentation, please submit a pull request with your changes. This includes the README, docstrings, and any other documentation files. Visit [OM1 docs](https://docs.openmind.com/), and [source code](https://github.com/OpenMind/OM1/tree/main/docs).
 
 *   **Fix Bugs:** Browse the [open issues](https://github.com/OpenMind/OM1/issues) and look for bugs labeled "bug" or "help wanted." If you want to tackle a bug, comment on the issue to let us know you're working on it.
 
@@ -39,6 +39,8 @@ Before contributing, please take a moment to read through the following guidelin
 
 **Contribution Workflow (Pull Requests):**
 
+**Please open an issue for discussion before submitting PRs that introduce new features, refactors, stylistic changes, or dependency upgrades. PRs of this type without prior discussion may be closed. Once approval is granted, you can start working and open a PR.**
+
 1.  **Fork the Repository:**  Click the "Fork" button on the top-right of the OM1 repository page to create your own copy.
 
 2.  **Clone Your Fork with CLI:**
@@ -49,7 +51,7 @@ Before contributing, please take a moment to read through the following guidelin
     (Replace `<your-username>` with your GitHub username.)
 
 3. **Setup Development Environment**
-    Refer [documentation](https://docs.openmind.org/developing/1_get-started) to setup your development environment.
+    Refer [documentation](https://docs.openmind.com/developing/1_get-started) to setup your development environment.
 
 4.  **Create a Branch:**  Create a new branch for your work.  Use a descriptive name that reflects the purpose of your changes (e.g., `fix-bug-xyz`, `add-feature-abc`, `docs-improve-readme`).
     ```bash
@@ -65,21 +67,18 @@ Before contributing, please take a moment to read through the following guidelin
 
 7. **Local Testing**
 
-    Install pre-commit and execute `pre-commit install`. This ensures that pre-commit checks run before each commit. Alternatively, you can manually trigger all checks by running
+    Run the repository checks locally before pushing changes:
 
     ```bash
-    pre-commit run --all-files
+    make check
     ```
 
-    After you have updated the core documentation, make sure to run:
-    ```bash
-    chmod +x scripts/mintlify.sh # first time only
-    ./scripts/mintlify.sh
-    ```
+    Or run individual checks as needed:
 
-    To unit test the system, run
     ```bash
-    uv run pytest --log-cli-level=DEBUG -s
+    make fmt
+    make lint
+    make test
     ```
 
 8.  **Push Changes:** Once all the tests pass locally, push your branch to your forked repository.
@@ -101,10 +100,10 @@ Before contributing, please take a moment to read through the following guidelin
 
 **Coding Style and Conventions:**
 
-*   **Code Style:**  Follow the [PEP 8](https://www.python.org/dev/peps/pep-0008/) style guide.  We may use a code formatter like `black` or `ruff` (check the `pyproject.toml` or `setup.cfg` for project-specific configuration).  Run `pre-commit run --all-files` before committing.
-*   **Docstrings:**  Write clear and comprehensive docstrings for all functions, classes, and modules.  We may use a specific docstring format (e.g., Google style, NumPy style).
-*   **Tests:** Write unit tests to ensure your code works as expected.  Use a testing framework like `pytest`.
-*   **Type Hints:** Use type hints (PEP 484) to improve code readability and maintainability.
+*   **Code Style:**  Follow standard Go conventions and use `gofmt` for formatting. Run `make fmt` before committing.
+*   **Documentation:**  Write clear and comprehensive comments for exported functions and types.
+*   **Tests:** Write unit tests to ensure your code works as expected. Use the standard Go testing package.
+*   **Naming:** Use idiomatic Go naming conventions (e.g., camelCase for unexported, PascalCase for exported).
 
 **Code of Conduct:**
 
